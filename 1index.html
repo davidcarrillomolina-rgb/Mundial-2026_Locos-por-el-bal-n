@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porra Locos por el Balón - Mundial 2026</title>
+  
+  <!-- Librerías Externas -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: radial-gradient(circle at top, #0f172a 0%, #020617 100%); }
+    .glass-card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen pb-16">
+  
+  <!-- Tu estructura HTML existente va aquí -->
+  <header class="py-10 text-center"><h1 class="text-3xl font-bold">PORRA LOCOS POR EL BALÓN - MUNDIAL 2026</h1></header>
+  <main class="max-w-7xl mx-auto px-4" id="app">
+    <!-- El contenido de tus secciones (tab-prediction, etc.) se queda igual -->
+  </main>
+
+  <script>
+    // 1. CONFIGURACIÓN FIREBASE
+    const firebaseConfig = {
+      apiKey: "AIzaSyA0KKVLahjbkmhkj8RFCxzheGWByWCTRNk",
+      authDomain: "mundial-2026-a274f.firebaseapp.com",
+      projectId: "mundial-2026-a274f",
+      storageBucket: "mundial-2026-a274f.firebasestorage.app",
+      messagingSenderId: "810980124718",
+      appId: "1:810980124718:web:3d10dedfe564b404cd17bf"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // 2. ESTADO GLOBAL
+    let porraData = JSON.parse(localStorage.getItem('porra_2026_data')) || {};
+
+    // 3. FUNCIONES DE SINCRONIZACIÓN
+    function saveActiveData() {
+        localStorage.setItem('porra_2026_data', JSON.stringify(porraData));
+        db.collection("porras").doc("datos_globales").set(porraData)
+          .then(() => console.log("Datos sincronizados en Firebase"))
+          .catch((err) => console.error("Error al guardar:", err));
+    }
+
+    // 4. INICIALIZACIÓN AL CARGAR
+    window.addEventListener('load', () => {
+        lucide.createIcons();
+        
+        // Escucha en tiempo real (si alguien cambia algo, se actualiza solo)
+        db.collection("porras").doc("datos_globales").onSnapshot((doc) => {
+            if (doc.exists) {
+                porraData = doc.data();
+                console.log("Datos recibidos de Firebase");
+                // Aquí ejecutas tus funciones de renderizado, ej: renderGroups();
+            }
+        });
+    });
+
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porra Locos por el Balón - Mundial 2026</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 4px;
+    }
+    /* Animación de expansión suave */
+    .expandable-content {
+      transition: max-height 0.3s ease-in-out, opacity 0.2s ease-in-out;
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen pb-16">
+
+  <!-- TOAST NOTIFICACIONES -->
+  <div id="toast" class="fixed top-5 right-5 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 ease-out">
+    <div class="bg-indigo-600 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-indigo-400">
+      <i data-lucide="check-circle" class="w-5 h-5"></i>
+      <span id="toast-message" class="font-medium text-sm">¡Mensaje copiado con éxito!</span>
+    </div>
+  </div>
+
+  <!-- CABECERA DE LA PÁGINA (Limpia y simplificada) -->
+  <header class="relative overflow-hidden py-10 px-4 mb-6 border-b border-slate-900 bg-slate-950/60">
+    <div class="max-w-6xl mx-auto flex flex-col items-center text-center relative z-10">
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-indigo-100 to-indigo-400">
+        PORRA LOCOS POR EL BALÓN - MUNDIAL 2026
+      </h1>
+    </div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[200px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+  </header>
+
+  <!-- PANELES Y NAVEGACIÓN -->
+  <main class="max-w-7xl mx-auto px-4">
+    
+    <!-- PESTAÑAS DE NAVEGACIÓN -->
+    <div class="flex justify-center gap-1 md:gap-3 mb-6 bg-slate-950/80 p-1.5 rounded-2xl max-w-3xl mx-auto border border-slate-900">
+      <button onclick="switchTab('prediction')" id="btn-tab-prediction" class="flex-1 py-2.5 px-3 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-lg">
+        <i data-lucide="edit-3" class="w-4 h-4"></i>
+        <span>Pronósticos</span>
+      </button>
+      <button onclick="switchTab('comparative')" id="btn-tab-comparative" class="flex-1 py-2.5 px-3 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-900">
+        <i data-lucide="columns" class="w-4 h-4"></i>
+        <span>Comparativa</span>
+      </button>
+      <button onclick="switchTab('calculator')" id="btn-tab-calculator" class="flex-1 py-2.5 px-3 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-900">
+        <i data-lucide="trophy" class="w-4 h-4"></i>
+        <span>Clasificación</span>
+      </button>
+      <button onclick="switchTab('admin')" id="btn-tab-admin" class="flex-1 py-2.5 px-3 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-900">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        <span>Coordinador</span>
+      </button>
+      <button onclick="switchTab('rules')" id="btn-tab-rules" class="flex-1 py-2.5 px-3 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-900">
+        <i data-lucide="info" class="w-4 h-4"></i>
+        <span>Reglas</span>
+      </button>
+    </div>
+
+    <!-- PESTAÑA 1: MI PRONÓSTICO (Con Selector de Amigo Activo) -->
+    <section id="tab-prediction" class="space-y-6">
+      
+      <!-- Selector de participante activo -->
+      <div class="glass-card p-4 rounded-3xl border border-slate-800">
+        <span class="text-xs text-slate-400 font-bold block mb-3 text-center uppercase tracking-wider">
+          Selecciona el amigo que vas a rellenar:
+        </span>
+        <div class="grid grid-cols-4 md:grid-cols-7 gap-2" id="participant-selector-container">
+          <!-- Generado dinámicamente con JS -->
+        </div>
+      </div>
+
+      <!-- Alerta visual de guardado y utilidades -->
+      <div class="bg-indigo-950/20 border border-indigo-500/20 px-4 py-3 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 max-w-4xl mx-auto">
+        <div class="flex items-center gap-2 text-center sm:text-left">
+          <i data-lucide="save" class="w-4 h-4 text-indigo-400 animate-pulse"></i>
+          <span class="text-xs text-slate-300">
+            Estás editando las apuestas de <strong id="active-friend-label" class="text-indigo-300">-</strong>. Se guardan automáticamente.
+          </span>
+        </div>
+        <div class="flex gap-2">
+          <!-- Indicador de Bloqueo de seguridad -->
+          <div id="lock-indicator" class="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-900/60 px-3 py-1.5 rounded-xl border border-slate-800">
+            <!-- Rellenado por JS -->
+          </div>
+          <button onclick="randomizeActive()" class="bg-indigo-950/60 hover:bg-indigo-900/60 text-indigo-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-indigo-500/20 transition-all flex items-center gap-1">
+            🎲 Aleatorio
+          </button>
+          <button onclick="copyActiveData()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-700 transition-all flex items-center gap-1">
+            <i data-lucide="clipboard" class="w-3.5 h-3.5"></i> Copiar para Respaldo
+          </button>
+        </div>
+      </div>
+
+      <!-- MENSAJE DE ADVERTENCIA SI ESTÁ BLOQUEADO -->
+      <div id="locked-warning" class="hidden bg-red-950/20 border border-red-500/30 p-3 rounded-2xl text-center text-xs text-red-300 max-w-4xl mx-auto">
+        🔒 Este pronóstico está <strong>bloqueado</strong> por el Coordinador. Desbloquéalo en la pestaña "Coordinador" para hacer cambios.
+      </div>
+
+      <!-- GRID DE GRUPOS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="groups-container">
+        <!-- Generado dinámicamente mediante JS -->
+      </div>
+
+      <!-- ELECCIONES FINALES -->
+      <div class="max-w-4xl mx-auto glass-card p-6 rounded-3xl mt-8 space-y-6 relative overflow-hidden">
+        <h3 class="text-lg md:text-xl font-bold flex items-center gap-2 border-b border-slate-800 pb-3">
+          <i data-lucide="award" class="text-amber-400 w-5 h-5"></i>
+          Predicciones Finales de <span id="champ-friend-label" class="text-indigo-400">-</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Campeón -->
+          <div class="space-y-2">
+            <label for="champion-select" class="block font-bold text-slate-300 text-xs md:text-sm flex items-center gap-1.5">
+              🏆 Campeón del Mundo:
+            </label>
+            <div class="relative">
+              <select id="champion-select" onchange="saveActiveData()" 
+                class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2.5 text-slate-200 focus:ring-2 focus:ring-indigo-500 focus:outline-none appearance-none font-semibold text-sm">
+                <!-- Rellenado por JS -->
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Goles Totales -->
+          <div class="space-y-2">
+            <label for="total-goals" class="block font-bold text-slate-300 text-xs md:text-sm flex items-center gap-1.5">
+              ⚽ Goles Totales Torneo (Desempate):
+            </label>
+            <input type="number" id="total-goals" placeholder="Ej: 171" min="1" max="999" oninput="saveActiveData()"
+              class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2.5 text-slate-200 focus:ring-2 focus:ring-indigo-500 focus:outline-none font-semibold text-sm">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: COMPARATIVA GENERAL DE AMIGOS -->
+    <section id="tab-comparative" class="hidden space-y-6">
+      <div class="glass-card p-6 rounded-3xl space-y-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <h3 class="text-xl font-bold flex items-center gap-2">
+              <i data-lucide="columns" class="text-indigo-400 w-5 h-5"></i>
+              Mesa de Votaciones de la Porra
+            </h3>
+            <p class="text-xs text-slate-400">Compara fácilmente las apuestas de los 7 amigos.</p>
+          </div>
+          <button onclick="copyAllSummary()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-lg">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            Copiar Resumen General para WhatsApp
+          </button>
+        </div>
+
+        <!-- Tabla Resumen Campeones y Goles -->
+        <div class="overflow-x-auto custom-scrollbar border border-slate-800 rounded-2xl bg-slate-950/40">
+          <table class="w-full text-left text-xs min-w-[600px]">
+            <thead class="bg-slate-900/80 text-slate-300 border-b border-slate-800">
+              <tr>
+                <th class="p-3">Participante</th>
+                <th class="p-3">Estado Pronóstico</th>
+                <th class="p-3">🏆 Campeón Predicho</th>
+                <th class="p-3">⚽ Goles del Torneo</th>
+                <th class="p-3 text-center font-bold">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="comparative-table-body" class="divide-y divide-slate-800/60">
+              <!-- Renderizado por JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Comparador Detallado de Grupos -->
+        <div class="space-y-4 pt-4">
+          <h4 class="font-bold text-sm text-indigo-300 uppercase tracking-widest text-center">Apuestas de Clasificación de Grupos</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="comparative-groups-grid">
+            <!-- Rellenado por JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: CLASIFICACIÓN Y PUNTOS (COMPLETAMENTE MEJORADA) -->
+    <section id="tab-calculator" class="hidden space-y-6">
+      
+      <!-- GRID PRINCIPAL DE CLASIFICACIÓN -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- COLUMNA CLASIFICACIÓN (Izquierda - 7 de ancho) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- PODIO DE HONOR GRÁFICO (Top 3) -->
+          <div class="glass-card p-6 rounded-3xl border border-slate-800 relative overflow-hidden bg-slate-950/40">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-indigo-500 to-amber-700"></div>
+            <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider text-center mb-6">Líderes de la Porra</h4>
+            
+            <div class="flex justify-around items-end pt-8 pb-4 max-w-sm mx-auto" id="podium-container">
+              <!-- Se autogenera dinámicamente con JS (Estructura de columnas con alturas proporcionales) -->
+            </div>
+          </div>
+
+          <!-- LISTADO DE TODOS LOS PARTICIPANTES (Expandible para desglose de puntos) -->
+          <div class="glass-card p-6 rounded-3xl space-y-4">
+            <div class="border-b border-slate-800 pb-3 flex justify-between items-center">
+              <div>
+                <h3 class="text-lg font-bold text-indigo-300 flex items-center gap-2">
+                  <i data-lucide="list-ordered" class="w-5 h-5 text-indigo-400"></i>
+                  Clasificación General
+                </h3>
+                <p class="text-[10px] text-slate-400">Pulsa sobre cualquier amigo para ver el desglose de sus puntos en tiempo real.</p>
+              </div>
+              <span class="text-[9px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono">Fase A</span>
+            </div>
+
+            <!-- Contenedor dinámico de la lista de standings -->
+            <div class="space-y-3" id="live-leaderboard-container">
+              <!-- Renderizado dinámicamente -->
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA SIMULADOR OFICIAL (Derecha - 5 de ancho) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card p-6 rounded-3xl space-y-4 sticky top-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <h3 class="text-lg font-bold text-slate-200">Resultados Oficiales</h3>
+                <p class="text-[10px] text-slate-400">Modifica el estado real del Mundial para simular los puntos.</p>
+              </div>
+              <button onclick="setAllRealToDefault()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg text-[9px] font-semibold border border-slate-700 transition-all">
+                Resetear todo
+              </button>
+            </div>
+
+            <!-- Campeón Real -->
+            <div class="bg-slate-900/40 p-3 rounded-xl border border-slate-800/80 flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-xs text-slate-200">🏆 Campeón Real</h4>
+                <p class="text-[9px] text-slate-500">Acierto = +5 pts.</p>
+              </div>
+              <select id="real-champion-select" onchange="updateRealChampion(this.value)" class="bg-slate-950 text-slate-200 text-xs font-semibold py-1.5 px-3 rounded-xl border border-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 w-44">
+                <!-- Rellenado por JS -->
+              </select>
+            </div>
+
+            <!-- Goles Reales -->
+            <div class="bg-slate-900/40 p-3 rounded-xl border border-slate-800/80 flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-xs text-slate-200">⚽ Goles Oficiales</h4>
+                <p class="text-[9px] text-slate-500">Métrica clave de desempate. (0 = Aún por determinar)</p>
+              </div>
+              <input type="number" id="real-goals-input" oninput="updateRealGoals(this.value)" value="0" class="bg-slate-950 text-slate-200 text-xs font-semibold py-1.5 px-3 rounded-xl border border-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 w-24 text-center">
+            </div>
+
+            <!-- Grupos Reales -->
+            <div class="space-y-3 max-h-[400px] overflow-y-auto custom-scrollbar pr-1" id="calculator-real-groups">
+              <!-- Rellenado por JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: PANEL DE CONTROL DE COORDINADOR -->
+    <section id="tab-admin" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="glass-card p-6 rounded-3xl space-y-6">
+        <div class="border-b border-slate-800 pb-4">
+          <h3 class="text-xl font-bold flex items-center gap-2 text-indigo-400">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+            Panel de Coordinador
+          </h3>
+          <p class="text-xs text-slate-400">Gestiona los pagos, bloquea ediciones y mantén la base de datos de todos actualizada.</p>
+        </div>
+
+        <!-- GUÍA RÁPIDA DE USO -->
+        <div class="bg-indigo-950/30 p-4 rounded-2xl border border-indigo-500/20 text-xs text-slate-300 space-y-2">
+          <h4 class="font-bold text-indigo-300 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4"></i> ¿Cómo compartirlo con mis amigos?
+          </h4>
+          <ol class="list-decimal pl-4 space-y-1">
+            <li>Pídeles que rellenen su pronóstico en esta misma web.</li>
+            <li>Que utilicen el botón <strong>"Compartir apuesta"</strong> en la pestaña de Pronósticos para enviarte su resumen por WhatsApp.</li>
+            <li>Tú, como coordinador, utiliza los botones de abajo para <strong>Exportar</strong> la base de datos completa y tener una copia de seguridad siempre a mano.</li>
+          </ol>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Control de Listado y Pagos de los 7 amigos -->
+          <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/80 space-y-4">
+            <h4 class="font-semibold text-sm text-slate-200 flex items-center gap-2">
+              <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
+              Estado de los Amigos
+            </h4>
+            <div class="space-y-3" id="admin-friends-list">
+              <!-- Rellenado dinámicamente con JS -->
+            </div>
+          </div>
+
+          <!-- Copia de seguridad e importación -->
+          <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/80 space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <h4 class="font-semibold text-sm text-slate-200 flex items-center gap-2">
+                <i data-lucide="database" class="w-4 h-4 text-indigo-400"></i>
+                Copia de Seguridad (Evita pérdidas)
+              </h4>
+              <p class="text-xs text-slate-400">
+                Como coordinador, tú eres el dueño de los datos. Exporta la información a un archivo o cópiala como texto para no perder los pronósticos si limpias la caché del navegador.
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-2">
+              <button onclick="exportBackupData()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Descargar Copia de Seguridad (.json)
+              </button>
+              <button onclick="copyRawBackupText()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 px-4 rounded-xl text-xs font-semibold border border-slate-700 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="clipboard" class="w-4 h-4"></i>
+                Copiar Datos de la Porra (JSON)
+              </button>
+            </div>
+
+            <div class="border-t border-slate-800/80 pt-4 mt-2 space-y-2">
+              <label class="block text-xs font-bold text-slate-300">Importar Copia de Seguridad:</label>
+              <textarea id="import-json-area" placeholder='Pega el código JSON de tu porra aquí...' class="w-full h-20 bg-slate-950 text-xs p-2 rounded-xl border border-slate-800 font-mono focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+              <button onclick="importBackupData()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-slate-950 py-2 px-4 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-2">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                Cargar / Importar Datos
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: REGLAS DE LA PORRA -->
+    <section id="tab-rules" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="glass-card p-6 md:p-8 rounded-3xl space-y-8">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+          <div class="p-3 bg-indigo-500/20 rounded-xl text-indigo-300">
+            <i data-lucide="book-open" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-xl md:text-2xl font-bold">Formato Oficial Acordado</h3>
+            <p class="text-xs text-slate-400">Reglamento para Yael, Luis, Héctor, Salva, Rafa, Castillo y Carrillo.</p>
+          </div>
+        </div>
+
+        <!-- Las Fases -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-slate-900/40 p-6 rounded-2xl border border-slate-800/80 relative">
+            <span class="absolute top-4 right-4 text-xs font-extrabold text-indigo-500 tracking-wider">FASE A</span>
+            <h4 class="font-bold text-lg text-slate-200 mb-2 flex items-center gap-2">
+              <i data-lucide="hourglass" class="w-5 h-5 text-indigo-400"></i>
+              Antes del Mundial
+            </h4>
+            <ul class="space-y-2 text-slate-400 text-xs">
+              <li class="flex items-start gap-2">
+                <span class="text-indigo-400 font-bold">•</span>
+                <span>Clasificación completa de los 12 grupos.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-indigo-400 font-bold">•</span>
+                <span>Elección del Campeón del Mundo.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-indigo-400 font-bold">•</span>
+                <span>Pronóstico de Goles totales del torneo.</span>
+              </li>
+            </ul>
+            <div class="mt-4 p-2 bg-indigo-500/10 text-indigo-300 rounded-xl text-[10px] font-semibold text-center border border-indigo-500/20">
+              Fecha límite: Antes del primer partido del Mundial.
+            </div>
+          </div>
+
+          <div class="bg-slate-900/40 p-6 rounded-2xl border border-slate-800/80 relative">
+            <span class="absolute top-4 right-4 text-xs font-extrabold text-slate-500 tracking-wider">FASE B</span>
+            <h4 class="font-bold text-lg text-slate-500 mb-2 flex items-center gap-2">
+              <i data-lucide="git-branch" class="w-5 h-5 text-slate-500"></i>
+              Eliminatorias (Siguiente Fase)
+            </h4>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              No jugaremos esta fase ahora. Una vez termine la fase de grupos y estén configurados todos los cruces con los mejores terceros clasificados oficiales, abriremos el bracket de eliminatorias.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabla de Puntuaciones -->
+        <div class="space-y-4">
+          <h4 class="font-bold text-sm text-slate-200 flex items-center gap-2 uppercase tracking-widest">
+            <i data-lucide="bar-chart-2" class="text-amber-400 w-5 h-5"></i>
+            Reparto de Puntos Oficial
+          </h4>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Puntos Grupos -->
+            <div class="space-y-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider block">Fase de Grupos</span>
+              <div class="overflow-hidden border border-slate-800 rounded-2xl bg-slate-950/20">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-900/80 text-slate-300 font-semibold border-b border-slate-800">
+                    <tr>
+                      <th class="p-3">Predicción</th>
+                      <th class="p-3 text-right">Puntos</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/40 text-slate-400">
+                    <tr>
+                      <td class="p-3 font-medium text-slate-300">1.º lugar de grupo acertado</td>
+                      <td class="p-3 text-right font-bold text-emerald-400">+2 pts</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-slate-300">2.º lugar de grupo acertado</td>
+                      <td class="p-3 text-right font-bold text-emerald-400">+1 pt</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-slate-300">3.º lugar de grupo acertado</td>
+                      <td class="p-3 text-right font-bold text-emerald-400">+1 pt</td>
+                    </tr>
+                    <tr class="bg-indigo-500/5">
+                      <td class="p-3 font-medium text-indigo-300">Grupo perfecto (4 posiciones en orden exacto)</td>
+                      <td class="p-3 text-right font-bold text-indigo-400">+2 pts extra</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-amber-300">Campeón del Mundial acertado</td>
+                      <td class="p-3 text-right font-bold text-amber-400">+5 pts</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Puntos Eliminatorias -->
+            <div class="space-y-2">
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Fase de Eliminatorias (Por selección acertada)</span>
+              <div class="overflow-hidden border border-slate-800 rounded-2xl bg-slate-950/20">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-900/80 text-slate-300 font-semibold border-b border-slate-800">
+                    <tr>
+                      <th class="p-3">Selección Acertada en</th>
+                      <th class="p-3 text-right">Puntos</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/40 text-slate-400">
+                    <tr>
+                      <td class="p-3 font-medium text-slate-300">Octavos de Final</td>
+                      <td class="p-3 text-right font-bold text-emerald-400">+2 pts</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-slate-300">Cuartos de Final</td>
+                      <td class="p-3 text-right font-bold text-emerald-400">+4 pts</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-slate-300">Semifinales</td>
+                      <td class="p-3 text-right font-bold text-emerald-400">+8 pts</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-slate-300">Finalistas</td>
+                      <td class="p-3 text-right font-bold text-emerald-400">+16 pts</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desempates -->
+        <div class="p-5 bg-slate-900/40 rounded-2xl border border-slate-800 space-y-3">
+          <h4 class="font-bold text-sm text-slate-200 flex items-center gap-2">
+            <i data-lucide="git-commit" class="text-indigo-400 w-5 h-5"></i>
+            Criterios de Desempate
+          </h4>
+          <ol class="space-y-1.5 text-xs text-slate-400 list-decimal pl-5">
+            <li>Campeón acertado.</li>
+            <li>Más finalistas acertados.</li>
+            <li>Más semifinalistas acertados.</li>
+            <li>Más cuartofinalistas acertados.</li>
+            <li>Diferencia más pequeña respecto al número total de goles del Mundial.</li>
+          </ol>
+          <p class="text-[10px] text-slate-500 italic">
+            *Importante: El pronóstico de goles totales NO da puntos. Solo se utilizará para resolver empates en la clasificación final.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 mt-16 text-center text-slate-600 text-xs space-y-1">
+    <p>© Porra Mundial FIFA 2026™ • Copa del Mundo en Norteamérica.</p>
+    <p>Diseñada especialmente para el grupo de amigos: Yael, Luis, Héctor, Salva, Rafa, Castillo y Carrillo.</p>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Inicializar lista de amigos desde localStorage o lista por defecto
+    let friends = JSON.parse(localStorage.getItem('porra_2026_friends')) || ["Yael", "Luis", "Héctor", "Salva", "Rafa", "Castillo", "Carrillo"];
+    
+    const worldCupGroups = {
+      A: [
+        { name: "México", emoji: "🇲🇽", code: "MEX", iso: "mx" },
+        { name: "Sudáfrica", emoji: "🇿🇦", code: "RSA", iso: "za" },
+        { name: "Corea del Sur", emoji: "🇰🇷", code: "KOR", iso: "kr" },
+        { name: "Chequia", emoji: "🇨🇿", code: "CZE", iso: "cz" }
+      ],
+      B: [
+        { name: "Canadá", emoji: "🇨🇦", code: "CAN", iso: "ca" },
+        { name: "Bosnia y Herzegovina", emoji: "🇧🇦", code: "BIH", iso: "ba" },
+        { name: "Qatar", emoji: "🇶🇦", code: "QAT", iso: "qa" },
+        { name: "Suiza", emoji: "🇨🇭", code: "SUI", iso: "ch" }
+      ],
+      C: [
+        { name: "Brasil", emoji: "🇧🇷", code: "BRA", iso: "br" },
+        { name: "Marruecos", emoji: "🇲🇦", code: "MAR", iso: "ma" },
+        { name: "Haití", emoji: "🇭🇹", code: "HAI", iso: "ht" },
+        { name: "Escocia", emoji: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", code: "SCO", iso: "gb-sct" }
+      ],
+      D: [
+        { name: "Estados Unidos", emoji: "🇺🇸", code: "USA", iso: "us" },
+        { name: "Paraguay", emoji: "🇵🇾", code: "PAR", iso: "py" },
+        { name: "Australia", emoji: "🇦🇺", code: "AUS", iso: "au" },
+        { name: "Turquía", emoji: "🇹🇷", code: "TUR", iso: "tr" }
+      ],
+      E: [
+        { name: "Alemania", emoji: "🇩🇪", code: "GER", iso: "de" },
+        { name: "Curazao", emoji: "🇨🇼", code: "CUW", iso: "cw" },
+        { name: "Costa de Marfil", emoji: "🇨🇮", code: "CIV", iso: "ci" },
+        { name: "Ecuador", emoji: "🇪🇨", code: "ECU", iso: "ec" }
+      ],
+      F: [
+        { name: "Países Bajos", emoji: "🇳🇱", code: "NED", iso: "nl" },
+        { name: "Japón", emoji: "🇯🇵", code: "JPN", iso: "jp" },
+        { name: "Suecia", emoji: "🇸🇪", code: "SWE", iso: "se" },
+        { name: "Túnez", emoji: "🇹🇳", code: "TUN", iso: "tn" }
+      ],
+      G: [
+        { name: "Bélgica", emoji: "🇧🇪", code: "BEL", iso: "be" },
+        { name: "Egipto", emoji: "🇪🇬", code: "EGY", iso: "eg" },
+        { name: "Irán", emoji: "🇮🇷", code: "IRN", iso: "ir" },
+        { name: "Nueva Zelanda", emoji: "🇳🇿", code: "NZL", iso: "nz" }
+      ],
+      H: [
+        { name: "España", emoji: "🇪🇸", code: "ESP", iso: "es" },
+        { name: "Cabo Verde", emoji: "🇨🇻", code: "CPV", iso: "cv" },
+        { name: "Arabia Saudí", emoji: "🇸🇦", code: "KSA", iso: "sa" },
+        { name: "Uruguay", emoji: "🇺🇾", code: "URU", iso: "uy" }
+      ],
+      I: [
+        { name: "Francia", emoji: "🇫🇷", code: "FRA", iso: "fr" },
+        { name: "Senegal", emoji: "🇸🇳", code: "SEN", iso: "sn" },
+        { name: "Irak", emoji: "🇮🇶", code: "IRQ", iso: "iq" },
+        { name: "Noruega", emoji: "🇳🇴", code: "NOR", iso: "no" }
+      ],
+      J: [
+        { name: "Argentina", emoji: "🇦🇷", code: "ARG", iso: "ar" },
+        { name: "Argelia", emoji: "🇩🇿", code: "ALG", iso: "dz" },
+        { name: "Austria", emoji: "🇦🇹", code: "AUT", iso: "at" },
+        { name: "Jordania", emoji: "🇯🇴", code: "JOR", iso: "jo" }
+      ],
+      K: [
+        { name: "Portugal", emoji: "🇵🇹", code: "POR", iso: "pt" },
+        { name: "RD Congo", emoji: "🇨🇩", code: "COD", iso: "cd" },
+        { name: "Uzbekistán", emoji: "🇺🇿", code: "UZB", iso: "uz" },
+        { name: "Colombia", emoji: "🇨🇴", code: "COL", iso: "co" }
+      ],
+      L: [
+        { name: "Inglaterra", emoji: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", code: "ENG", iso: "gb-eng" },
+        { name: "Croacia", emoji: "🇭🇷", code: "CRO", iso: "hr" },
+        { name: "Ghana", emoji: "🇬🇭", code: "GHA", iso: "gh" },
+        { name: "Panama", emoji: "🇵🇦", code: "PAN", iso: "pa" }
+      ]
+    };
+
+    // Estado global de la app
+    let activeParticipant = "Yael";
+    let allPredictions = {};
+    let friendStatus = {}; // { Yael: { paid: false, locked: false } }
+    let expandedFriendLeaderboard = null; // Almacena el nombre del amigo expandido en standings
+    
+    let realResults = {
+      champion: "",
+      goals: 0,
+      groups: {},
+      completed: {}
+    };
+
+    // Inicializar todo
+    function initApp() {
+      // Guardar lista de amigos si es nueva
+      localStorage.setItem('porra_2026_friends', JSON.stringify(friends));
+
+      // Cargar predicciones guardadas o inicializar por defecto
+      const savedPreds = localStorage.getItem('porra_2026_multi_preds_v2');
+      if (savedPreds) {
+        try {
+          allPredictions = JSON.parse(savedPreds);
+        } catch (e) {
+          allPredictions = {};
+        }
+      }
+
+      // Cargar configuración de administración
+      const savedAdmin = localStorage.getItem('porra_2026_friend_status');
+      if (savedAdmin) {
+        try {
+          friendStatus = JSON.parse(savedAdmin);
+        } catch (e) {
+          friendStatus = {};
+        }
+      }
+
+      // Asegurar que todos los amigos tienen datos de predicciones válidos y estado administrativo
+      friends.forEach(f => {
+        if (!allPredictions[f]) {
+          allPredictions[f] = {
+            champion: "",
+            goals: 0,
+            groups: {}
+          };
+        }
+        if (!friendStatus[f]) {
+          friendStatus[f] = {
+            paid: false,
+            locked: false
+          };
+        }
+        // Rellenar grupos si faltan
+        Object.keys(worldCupGroups).forEach(groupLetter => {
+          if (!allPredictions[f].groups[groupLetter] || allPredictions[f].groups[groupLetter].length !== 4) {
+            allPredictions[f].groups[groupLetter] = [...worldCupGroups[groupLetter]];
+          }
+        });
+      });
+
+      // Cargar resultados oficiales simulados
+      const savedReal = localStorage.getItem('porra_2026_real_results');
+      if (savedReal) {
+        try {
+          realResults = JSON.parse(savedReal);
+        } catch (e) {}
+      }
+      // Asegurar estructura del simulador real y estados de finalizado
+      if (!realResults.groups) realResults.groups = {};
+      if (!realResults.completed) realResults.completed = {};
+      Object.keys(worldCupGroups).forEach(groupLetter => {
+        if (!realResults.groups[groupLetter] || realResults.groups[groupLetter].length !== 4) {
+          realResults.groups[groupLetter] = [...worldCupGroups[groupLetter]];
+        }
+        if (realResults.completed[groupLetter] === undefined) {
+          realResults.completed[groupLetter] = false;
+        }
+      });
+
+      populateChampionsDropdowns();
+      renderParticipantSelector();
+      loadActiveParticipantData();
+      renderGroups();
+      lucide.createIcons();
+    }
+
+    // Efectos de sonido con Web Audio API
+    function playSfx(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'click') {
+          osc.frequency.setValueAtTime(450, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(700, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.08);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        } else if (type === 'success') {
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        }
+      } catch (e) {}
+    }
+
+    // Rellenar los dropdowns de campeones
+    function populateChampionsDropdowns() {
+      const allTeams = [];
+      Object.values(worldCupGroups).forEach(group => {
+        group.forEach(team => {
+          if (!allTeams.some(t => t.code === team.code)) {
+            allTeams.push(team);
+          }
+        });
+      });
+      allTeams.sort((a, b) => a.name.localeCompare(b.name));
+
+      const selectors = ['champion-select', 'real-champion-select'];
+      selectors.forEach(selId => {
+        const el = document.getElementById(selId);
+        el.innerHTML = selId === 'real-champion-select' 
+          ? '<option value="">(Por definir)</option>' 
+          : '<option value="">-- Elige Campeón --</option>';
+
+        allTeams.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t.code;
+          opt.textContent = `${t.emoji} ${t.name}`;
+          el.appendChild(opt);
+        });
+      });
+    }
+
+    // Comprobar si una predicción de un amigo está completa
+    function isPredictionComplete(friendName) {
+      const pred = allPredictions[friendName];
+      if (!pred) return false;
+      if (!pred.champion) return false;
+      if (!pred.goals || pred.goals <= 0) return false;
+      return true;
+    }
+
+    // Renderizar selector superior de amigos con indicadores de estado de entrega
+    function renderParticipantSelector() {
+      const container = document.getElementById('participant-selector-container');
+      container.innerHTML = "";
+      friends.forEach(f => {
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          playSfx('click');
+          setActiveParticipant(f);
+        };
+        btn.id = `btn-friend-${f}`;
+        
+        const isComplete = isPredictionComplete(f);
+        const dotColor = isComplete ? 'bg-emerald-500 shadow-emerald-500/50' : 'bg-red-500 shadow-red-500/50';
+        const labelComplete = isComplete ? 'Listo' : 'Pendiente';
+
+        btn.className = `relative py-2 px-1 rounded-xl text-[11px] md:text-xs font-bold transition-all border flex flex-col items-center justify-center gap-1 border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800`;
+        
+        btn.innerHTML = `
+          <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full ${dotColor} border border-slate-950 shadow-md" title="${labelComplete}"></span>
+          <span class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-xs text-indigo-300 font-extrabold border border-indigo-500/10">
+            ${f[0]}
+          </span>
+          <span class="truncate max-w-[55px] md:max-w-full text-center">${f}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function setActiveParticipant(name) {
+      activeParticipant = name;
+      loadActiveParticipantData();
+      renderGroups();
+      
+      // Actualizar estilos del selector superior
+      friends.forEach(f => {
+        const btn = document.getElementById(`btn-friend-${f}`);
+        if (f === name) {
+          btn.className = `relative py-2 px-1 rounded-xl text-[11px] md:text-xs font-bold transition-all border flex flex-col items-center justify-center gap-1 border-indigo-500 text-white bg-gradient-to-br from-indigo-950 to-indigo-900 shadow-lg`;
+        } else {
+          btn.className = `relative py-2 px-1 rounded-xl text-[11px] md:text-xs font-bold transition-all border flex flex-col items-center justify-center gap-1 border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800`;
+        }
+      });
+
+      renderParticipantSelector(); // Refresca para asegurar que el punto se posicione bien
+    }
+
+    // Cargar datos del participante activo en los inputs
+    function loadActiveParticipantData() {
+      document.getElementById('active-friend-label').textContent = activeParticipant;
+      document.getElementById('champ-friend-label').textContent = activeParticipant;
+
+      const currentData = allPredictions[activeParticipant];
+      const adminStatus = friendStatus[activeParticipant];
+
+      document.getElementById('champion-select').value = currentData.champion || "";
+      document.getElementById('total-goals').value = currentData.goals || "";
+
+      // Bloquear o desbloquear controles
+      const selectChamp = document.getElementById('champion-select');
+      const inputGoals = document.getElementById('total-goals');
+      const warning = document.getElementById('locked-warning');
+      const lockInd = document.getElementById('lock-indicator');
+
+      if (adminStatus.locked) {
+        selectChamp.disabled = true;
+        inputGoals.disabled = true;
+        warning.classList.remove('hidden');
+        lockInd.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5 text-red-400"></i> Bloqueado`;
+      } else {
+        selectChamp.disabled = false;
+        inputGoals.disabled = false;
+        warning.classList.add('hidden');
+        lockInd.innerHTML = `<i data-lucide="unlock" class="w-3.5 h-3.5 text-emerald-400"></i> Desbloqueado`;
+      }
+      lucide.createIcons();
+    }
+
+    // Guardar los datos del participante activo
+    function saveActiveData() {
+      if (friendStatus[activeParticipant].locked) return;
+
+      const wasIncomplete = !isPredictionComplete(activeParticipant);
+      
+      allPredictions[activeParticipant].champion = document.getElementById('champion-select').value;
+      allPredictions[activeParticipant].goals = parseInt(document.getElementById('total-goals').value) || 0;
+      
+      localStorage.setItem('porra_2026_multi_preds_v2', JSON.stringify(allPredictions));
+      
+      const isNowComplete = isPredictionComplete(activeParticipant);
+      
+      // Feedback visual para el coordinador si acaba de completar el pronóstico
+      if (wasIncomplete && isNowComplete) {
+        showToast("✅ ¡Pronóstico de " + activeParticipant + " completado!");
+        playSfx('success');
+      }
+
+      renderParticipantSelector();
+    }
+
+    // Renderizar listado de grupos interactivos
+    function renderGroups() {
+      const container = document.getElementById('groups-container');
+      container.innerHTML = "";
+
+      const userGroups = allPredictions[activeParticipant].groups;
+      const isLocked = friendStatus[activeParticipant].locked;
+
+      Object.keys(worldCupGroups).forEach(groupLetter => {
+        const teams = userGroups[groupLetter];
+        const groupCard = document.createElement('div');
+        groupCard.className = `glass-card p-4 rounded-3xl flex flex-col justify-between transition-all duration-300 relative overflow-hidden ${isLocked ? 'opacity-85' : ''}`;
+
+        let headerColorClass = "from-indigo-500/10 to-transparent";
+        if (groupLetter === 'A' || groupLetter === 'E' || groupLetter === 'I') headerColorClass = "from-emerald-500/10 to-transparent";
+        if (groupLetter === 'C' || groupLetter === 'G' || groupLetter === 'K') headerColorClass = "from-amber-500/10 to-transparent";
+
+        groupCard.innerHTML = `
+          <div class="absolute top-0 left-0 right-0 h-[50px] bg-gradient-to-b ${headerColorClass} pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-3.5 relative z-10">
+              <h2 class="text-lg font-black text-white flex items-center gap-1.5">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-bold">
+                  ${groupLetter}
+                </span>
+                GRUPO ${groupLetter}
+              </h2>
+              ${isLocked 
+                ? '<span class="text-[9px] uppercase font-bold text-red-400 flex items-center gap-0.5">🔒 Bloqueado</span>' 
+                : '<span class="text-[9px] uppercase font-bold text-indigo-400/50 tracking-wider">Pronóstico</span>'}
+            </div>
+
+            <!-- Listado ordenable -->
+            <div class="space-y-2 relative z-10">
+              ${teams.map((team, idx) => {
+                const rank = idx + 1;
+                let badgeStyle = "bg-slate-800 text-slate-400";
+                if (rank === 1) badgeStyle = "bg-amber-400/20 text-amber-300 border border-amber-400/20 font-bold";
+                if (rank === 2) badgeStyle = "bg-slate-300/20 text-slate-200 border border-slate-300/20 font-bold";
+                if (rank === 3) badgeStyle = "bg-amber-700/20 text-amber-500 border border-amber-700/20";
+                if (rank === 4) badgeStyle = "bg-red-900/10 text-red-400/70 border border-red-500/10";
+
+                return `
+                  <div class="flex items-center justify-between p-2 rounded-xl bg-slate-905/60 border border-slate-900/80 hover:border-slate-800 transition-all">
+                    <div class="flex items-center gap-2">
+                      <span class="w-6 h-6 rounded-md flex items-center justify-center text-[10px] ${badgeStyle}">
+                        ${rank}º
+                      </span>
+                      <img src="https://flagcdn.com/w40/${team.iso}.png" onerror="this.onerror=null; this.outerHTML='<span class=&quot;text-lg select-none&quot;>${team.emoji}</span>';" class="w-6 h-4 object-cover rounded shadow-xs" alt="${team.name}">
+                      <span class="font-bold text-xs text-slate-200">${team.name}</span>
+                    </div>
+                    <!-- Flechas de clasificación rápida -->
+                    <div class="flex items-center gap-0.5">
+                      <button onclick="moveTeam('${groupLetter}', ${idx}, -1)" 
+                        class="p-1 rounded-md bg-slate-900 hover:bg-indigo-600 hover:text-white text-slate-500 transition-all ${(idx === 0 || isLocked) ? 'opacity-20 cursor-not-allowed pointer-events-none' : ''}">
+                        <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="moveTeam('${groupLetter}', ${idx}, 1)" 
+                        class="p-1 rounded-md bg-slate-900 hover:bg-indigo-600 hover:text-white text-slate-500 transition-all ${(idx === 3 || isLocked) ? 'opacity-20 cursor-not-allowed pointer-events-none' : ''}">
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        container.appendChild(groupCard);
+      });
+      lucide.createIcons();
+    }
+
+    // Reordenar equipos
+    function moveTeam(groupLetter, index, direction) {
+      if (friendStatus[activeParticipant].locked) return;
+
+      playSfx('click');
+      const teams = allPredictions[activeParticipant].groups[groupLetter];
+      const targetIndex = index + direction;
+
+      if (targetIndex < 0 || targetIndex >= teams.length) return;
+
+      const temp = teams[index];
+      teams[index] = teams[targetIndex];
+      teams[targetIndex] = temp;
+
+      allPredictions[activeParticipant].groups[groupLetter] = teams;
+      
+      localStorage.setItem('porra_2026_multi_preds_v2', JSON.stringify(allPredictions));
+      renderGroups();
+    }
+
+    // Llenado aleatorio del participante activo
+    function randomizeActive() {
+      if (friendStatus[activeParticipant].locked) {
+        showToast("⚠️ El perfil está cerrado, desbloquéalo en Coordinador.");
+        return;
+      }
+
+      playSfx('success');
+      const userGroups = allPredictions[activeParticipant].groups;
+      Object.keys(worldCupGroups).forEach(groupLetter => {
+        const shuffled = [...worldCupGroups[groupLetter]].sort(() => Math.random() - 0.5);
+        userGroups[groupLetter] = shuffled;
+      });
+
+      const candidates = ["MEX", "BRA", "ESP", "FRA", "GER", "ENG", "ARG", "POR"];
+      allPredictions[activeParticipant].champion = candidates[Math.floor(Math.random() * candidates.length)];
+      allPredictions[activeParticipant].goals = Math.floor(Math.random() * (210 - 150 + 1)) + 150;
+
+      saveActiveData();
+      loadActiveParticipantData();
+      renderGroups();
+      showToast(`🎲 ¡Predicción de ${activeParticipant} generada!`);
+    }
+
+    // Copiar mensaje individual de WhatsApp
+    // Copiar mensaje de respaldo individual
+    function copyActiveData() {
+      const current = allPredictions[activeParticipant];
+      const selectEl = document.getElementById('champion-select');
+      const champName = selectEl.options[selectEl.selectedIndex]?.text || "Pendiente de elegir";
+      const totalGoals = current.goals > 0 ? `${current.goals} goles` : "No especificado";
+
+      let msg = `📋 *RESPALDO PRONÓSTICO - ${activeParticipant.toUpperCase()}*\n`;
+      msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+      msg += `⭐ *CAMPEÓN:* ${champName}\n`;
+      msg += `⚽ *GOLES TOTALES:* ${totalGoals}\n\n`;
+      msg += `📋 *CLASIFICACIÓN DE GRUPOS:*\n`;
+
+      Object.keys(worldCupGroups).forEach(gl => {
+        const teams = current.groups[gl];
+        msg += `🟢 *GRUPO ${gl}:* `;
+        msg += teams.map((t, idx) => `${idx + 1}º ${t.code}`).join(" | ");
+        msg += `\n`;
+      });
+
+      msg += `\n━━━━━━━━━━━━━━━━━━━━\n`;
+      msg += `_Gestionado por el Coordinador de la Porra 2026_`;
+
+      copyText(msg);
+    }
+
+    // Copiar resumen general para todo el grupo de WhatsApp
+    function copyAllSummary() {
+      let msg = `📊 *ESTADO DE LA PORRA LOCOS POR EL BALÓN 2026* 📊\n`;
+      msg += `👥 *Participantes:* ${friends.join(", ")}\n`;
+      msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+      friends.forEach(f => {
+        const pred = allPredictions[f];
+        const status = friendStatus[f];
+        
+        let cName = "No seleccionado ❌";
+        if (pred.champion) {
+          Object.values(worldCupGroups).forEach(g => {
+            const match = g.find(team => team.code === pred.champion);
+            if (match) cName = `${match.emoji} ${match.name}`;
+          });
+        }
+
+        const deliverySymbol = isPredictionComplete(f) ? "🟢 LISTO" : "🔴 INCOMPLETO";
+        const paidSymbol = status.paid ? "💳 Pagado" : "⏳ Pendiente de pago";
+
+        msg += `👤 *${f}* (${deliverySymbol} | ${paidSymbol})\n`;
+        msg += `👉 Campeón: ${cName}\n`;
+        msg += `👉 Goles de desempate: ${pred.goals > 0 ? pred.goals : 'Pendiente'}\n\n`;
+      });
+
+      msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+      msg += `📈 _Toda la información ha sido registrada por el Coordinador de la Porra._ ⚽`;
+
+      copyText(msg);
+    }
+
+    function copyText(text) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        showToast("📋 ¡Copiado con éxito para WhatsApp!");
+        playSfx('success');
+      } catch (err) {
+        alert("Intenta copiar este texto de forma manual:\n\n" + text);
+      }
+      document.body.removeChild(area);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-[-100px]', 'opacity-0');
+      }, 3000);
+    }
+
+    // Renderizar la comparativa entre los 7 amigos
+    function renderComparative() {
+      const tbody = document.getElementById('comparative-table-body');
+      tbody.innerHTML = "";
+
+      friends.forEach(f => {
+        const pred = allPredictions[f];
+        const status = friendStatus[f];
+        
+        let champStr = '<span class="text-slate-500 italic text-[11px]">No seleccionado</span>';
+        if (pred.champion) {
+          Object.values(worldCupGroups).forEach(group => {
+            const findT = group.find(team => team.code === pred.champion);
+            if (findT) {
+              champStr = `
+                <div class="flex items-center gap-1.5">
+                  <img src="https://flagcdn.com/w40/${findT.iso}.png" onerror="this.onerror=null; this.outerHTML='${findT.emoji}';" class="w-5 h-3.5 object-cover rounded shadow-2xs" alt="">
+                  <span class="font-bold text-amber-300 text-xs">${findT.name}</span>
+                </div>
+              `;
+            }
+          });
+        }
+
+        const isComp = isPredictionComplete(f);
+        const statusBadge = isComp 
+          ? `<span class="bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded text-[10px] font-bold border border-emerald-500/20">🟢 Listo</span>`
+          : `<span class="bg-red-500/15 text-red-400 px-2 py-0.5 rounded text-[10px] font-bold border border-red-500/20">🔴 Incompleto</span>`;
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-900/30 transition-colors";
+        tr.innerHTML = `
+          <td class="p-3 font-extrabold text-slate-200 text-xs">${f}</td>
+          <td class="p-3 text-xs">${statusBadge}</td>
+          <td class="p-3 font-semibold text-xs">${champStr}</td>
+          <td class="p-3 font-bold text-indigo-300 text-xs">${pred.goals > 0 ? `${pred.goals} Goles` : 'No especificado'}</td>
+          <td class="p-3 text-center">
+            <button onclick="setActiveParticipant('${f}'); switchTab('prediction')" class="bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 font-bold px-2 py-1 rounded-md text-[10px] border border-indigo-500/20">
+              Ver Grupos
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const grid = document.getElementById('comparative-groups-grid');
+      grid.innerHTML = "";
+
+      Object.keys(worldCupGroups).forEach(gl => {
+        const card = document.createElement('div');
+        card.className = "p-4 bg-slate-900/50 rounded-2xl border border-slate-800 space-y-3";
+        
+        let tableRows = "";
+        friends.forEach(f => {
+          const predGroup = allPredictions[f].groups[gl];
+          tableRows += `
+            <tr class="border-b border-slate-800/30 last:border-0 hover:bg-slate-800/20 transition-colors">
+              <td class="py-2 pr-4 font-bold text-slate-300 text-xs">${f}</td>
+              ${predGroup.map((team, idx) => `
+                <td class="py-2 px-1 text-center" title="${idx+1}º: ${team.name}">
+                   <div class="flex flex-col items-center gap-0.5">
+                     <img src="https://flagcdn.com/w20/${team.iso}.png" class="w-5 h-3.5 rounded shadow-sm" onerror="this.style.display='none'">
+                     <span class="text-[9px] font-bold text-slate-400">${idx+1}º</span>
+                   </div>
+                </td>
+              `).join("")}
+            </tr>
+          `;
+        });
+
+        card.innerHTML = `
+          <h4 class="font-bold text-xs text-indigo-300 uppercase tracking-widest text-center border-b border-slate-800 pb-2 mb-2">Grupo ${gl}</h4>
+          <table class="w-full">
+            <thead>
+              <tr class="text-[9px] text-slate-500 uppercase">
+                <th class="text-left pb-2">Amigo</th>
+                <th class="text-center pb-2">1º</th>
+                <th class="text-center pb-2">2º</th>
+                <th class="text-center pb-2">3º</th>
+                <th class="text-center pb-2">4º</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+            </tbody>
+          </table>
+        `;
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // ADMINISTRACIÓN DEL COORDINADOR: Dibujar lista de control de amigos
+    function renderAdminPanel() {
+      const container = document.getElementById('admin-friends-list');
+      container.innerHTML = "";
+
+      // Formulario para añadir amigo
+      const addForm = document.createElement('div');
+      addForm.className = "flex gap-2 mb-4";
+      addForm.innerHTML = `
+        <input type="text" id="new-friend-input" placeholder="Nombre del amigo..." class="flex-1 bg-slate-950 text-white text-sm p-2 rounded-xl border border-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+        <button onclick="addNewFriend()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 rounded-xl text-xs font-bold transition-all">Añadir</button>
+      `;
+      container.appendChild(addForm);
+
+      friends.forEach(f => {
+        const status = friendStatus[f] || { paid: false, locked: false };
+        const isComp = isPredictionComplete(f);
+
+        const card = document.createElement('div');
+        card.className = "flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-slate-950/80 rounded-xl border border-slate-800/80 gap-3";
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full ${isComp ? 'bg-emerald-500 shadow-lg shadow-emerald-500/20' : 'bg-red-500 shadow-lg shadow-red-500/20'}"></span>
+            <div>
+              <span class="font-bold text-sm text-white">${f}</span>
+              <span class="block text-[10px] text-slate-500">${isComp ? 'Fase A Completada 🟢' : 'Pendiente de datos 🔴'}</span>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-4">
+            <label class="flex items-center gap-1.5 cursor-pointer text-[11px] select-none text-slate-400">
+              <input type="checkbox" onchange="toggleFriendPaid('${f}')" ${status.paid ? 'checked' : ''} class="rounded border-slate-800 text-indigo-600 bg-slate-950">
+              <span>💳 Pagado</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer text-[11px] select-none text-slate-400">
+              <input type="checkbox" onchange="toggleFriendLock('${f}')" ${status.locked ? 'checked' : ''} class="rounded border-slate-800 text-indigo-600 bg-slate-950">
+              <span>🔒 Bloquear</span>
+            </label>
+            <button onclick="removeFriend('${f}')" class="text-slate-500 hover:text-red-400 transition-colors p-1">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function addNewFriend() {
+      const input = document.getElementById('new-friend-input');
+      const name = input.value.trim();
+      if (!name) return;
+      if (friends.includes(name)) {
+        showToast("⚠️ Ese amigo ya existe.");
+        return;
+      }
+      friends.push(name);
+      input.value = "";
+      saveFriendsList();
+    }
+
+    function removeFriend(name) {
+      if (!confirm(`¿Borrar a ${name} de la porra? Se perderán sus datos.`)) return;
+      friends = friends.filter(f => f !== name);
+      delete allPredictions[name];
+      delete friendStatus[name];
+      saveFriendsList();
+    }
+
+    function saveFriendsList() {
+      localStorage.setItem('porra_2026_friends', JSON.stringify(friends));
+      initApp(); // Recarga todo el estado
+      switchTab('admin'); // Mantener al coordinador en su pestaña
+    }
+
+    function toggleFriendPaid(friendName) {
+      friendStatus[friendName].paid = !friendStatus[friendName].paid;
+      localStorage.setItem('porra_2026_friend_status', JSON.stringify(friendStatus));
+      renderAdminPanel();
+    }
+
+    function toggleFriendLock(friendName) {
+      friendStatus[friendName].locked = !friendStatus[friendName].locked;
+      localStorage.setItem('porra_2026_friend_status', JSON.stringify(friendStatus));
+      renderAdminPanel();
+      if (activeParticipant === friendName) {
+        loadActiveParticipantData();
+        renderGroups();
+      }
+    }
+
+    // COPIAS DE SEGURIDAD (EXPORTAR E IMPORTAR JSON)
+    function exportBackupData() {
+      try {
+        const fullBackup = {
+          allPredictions: allPredictions,
+          friendStatus: friendStatus,
+          realResults: realResults
+        };
+
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fullBackup));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", "Copia_Seguridad_Porra_Mundial2026.json");
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+        showToast("💾 Archivo JSON de copia de seguridad descargado.");
+      } catch (e) {
+        showToast("⚠️ Error al descargar el archivo de copia.");
+      }
+    }
+
+    function copyRawBackupText() {
+      const fullBackup = {
+        allPredictions: allPredictions,
+        friendStatus: friendStatus,
+        realResults: realResults
+      };
+      copyText(JSON.stringify(fullBackup));
+    }
+
+    function importBackupData() {
+      const text = document.getElementById('import-json-area').value.trim();
+      if (!text) {
+        showToast("⚠️ Pega primero el código JSON.");
+        return;
+      }
+
+      try {
+        const imported = JSON.parse(text);
+        if (imported.allPredictions && imported.friendStatus) {
+          allPredictions = imported.allPredictions;
+          friendStatus = imported.friendStatus;
+          if (imported.realResults) realResults = imported.realResults;
+
+          localStorage.setItem('porra_2026_multi_preds_v2', JSON.stringify(allPredictions));
+          localStorage.setItem('porra_2026_friend_status', JSON.stringify(friendStatus));
+          localStorage.setItem('porra_2026_real_results', JSON.stringify(realResults));
+
+          document.getElementById('import-json-area').value = "";
+          initApp();
+          showToast("✅ ¡Datos importados y restaurados con éxito!");
+          playSfx('success');
+        } else {
+          showToast("⚠️ Formato JSON de copia no válido.");
+        }
+      } catch (err) {
+        showToast("⚠️ El texto no es un JSON válido.");
+      }
+    }
+
+    // CALCULADORA: Simulación en directo
+    function updateRealChampion(val) {
+      realResults.champion = val;
+      localStorage.setItem('porra_2026_real_results', JSON.stringify(realResults));
+      calculateLivePoints();
+    }
+
+    function updateRealGoals(val) {
+      realResults.goals = parseInt(val) || 171;
+      localStorage.setItem('porra_2026_real_results', JSON.stringify(realResults));
+      calculateLivePoints();
+    }
+
+    function setAllRealToDefault() {
+      playSfx('success');
+      realResults.champion = "";
+      realResults.goals = 0;
+      Object.keys(worldCupGroups).forEach(gl => {
+        realResults.groups[gl] = [...worldCupGroups[gl]];
+        realResults.completed[gl] = false;
+      });
+      localStorage.setItem('porra_2026_real_results', JSON.stringify(realResults));
+      renderRealSelectorGroups();
+      document.getElementById('real-champion-select').value = "";
+      document.getElementById('real-goals-input').value = 0;
+      calculateLivePoints();
+    }
+
+    // Dibujar los grupos del simulador oficial
+    function renderRealSelectorGroups() {
+      const container = document.getElementById('calculator-real-groups');
+      container.innerHTML = "";
+
+      Object.keys(worldCupGroups).forEach(gl => {
+        const currentReal = realResults.groups[gl];
+        const isComp = realResults.completed[gl];
+        const completedBtn = isComp 
+          ? `<button onclick="toggleRealGroupCompleted('${gl}')" class="text-[9px] bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-400 px-2 py-0.5 rounded-lg font-bold flex items-center gap-0.5">🟢 Finalizado</button>`
+          : `<button onclick="toggleRealGroupCompleted('${gl}')" class="text-[9px] bg-slate-800 hover:bg-slate-700 text-slate-400 px-2 py-0.5 rounded-lg flex items-center gap-0.5">⏳ Por jugar</button>`;
+
+        const card = document.createElement('div');
+        card.className = "p-3 bg-slate-900/40 border border-slate-800/80 rounded-xl space-y-2";
+        
+        let selects = "";
+        [0, 1, 2, 3].forEach(pos => {
+          const currentTeam = currentReal[pos];
+          selects += `
+            <div class="flex items-center justify-between gap-2 text-[10px]">
+              <span class="font-bold text-slate-400 w-12">${pos + 1}º Real:</span>
+              <div class="flex items-center gap-1.5 flex-1">
+                <img src="https://flagcdn.com/w40/${currentTeam?.iso}.png" onerror="this.onerror=null; this.style.display='none';" class="w-4.5 h-3 object-cover rounded shadow-3xs" alt="">
+                <select onchange="updateRealGroupPos('${gl}', ${pos}, this.value)" 
+                  class="bg-slate-900 text-slate-100 rounded border border-slate-800 px-1.5 py-0.5 text-[10px] flex-1 focus:outline-none">
+                  ${worldCupGroups[gl].map(team => `
+                    <option value="${team.code}" ${currentTeam?.code === team.code ? 'selected' : ''}>
+                      ${team.emoji} ${team.name}
+                    </option>
+                  `).join("")}
+                </select>
+              </div>
+            </div>
+          `;
+        });
+
+        card.className = "p-3 bg-slate-900/40 border border-slate-800/80 rounded-xl space-y-2";
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-800/60 pb-1.5">
+            <span class="text-[10px] font-bold text-indigo-400">GRUPO ${gl} (Real)</span>
+            <div class="flex items-center gap-1.5">
+              ${completedBtn}
+              <button onclick="copyGroupPredictionToReal('${gl}')" class="text-[8px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded font-medium" title="Aplica tu predicción directamente a este grupo real">
+                Cargar pronóstico
+              </button>
+            </div>
+          </div>
+          <div class="space-y-1 ${isComp ? '' : 'opacity-40 pointer-events-none transition-opacity duration-300'}">
+            ${selects}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleRealGroupCompleted(groupLetter) {
+      playSfx('click');
+      realResults.completed[groupLetter] = !realResults.completed[groupLetter];
+      localStorage.setItem('porra_2026_real_results', JSON.stringify(realResults));
+      renderRealSelectorGroups();
+      calculateLivePoints();
+    }
+
+    // Cargar pronóstico del participante activo directamente en el simulador real para agilizar pruebas
+    function copyGroupPredictionToReal(groupLetter) {
+      playSfx('success');
+      const pred = allPredictions[activeParticipant].groups[groupLetter];
+      realResults.groups[groupLetter] = [...pred];
+      localStorage.setItem('porra_2026_real_results', JSON.stringify(realResults));
+      renderRealSelectorGroups();
+      calculateLivePoints();
+    }
+
+    // Actualizar posición de grupo real
+    function updateRealGroupPos(groupLetter, posIndex, newTeamCode) {
+      playSfx('click');
+      const currentReal = realResults.groups[groupLetter];
+      const targetTeam = worldCupGroups[groupLetter].find(t => t.code === newTeamCode);
+
+      if (!targetTeam) return;
+
+      const oldIndex = currentReal.findIndex(t => t.code === newTeamCode);
+      if (oldIndex !== -1) {
+        const temp = currentReal[posIndex];
+        currentReal[posIndex] = targetTeam;
+        currentReal[oldIndex] = temp;
+      } else {
+        currentReal[posIndex] = targetTeam;
+      }
+
+      realResults.groups[groupLetter] = currentReal;
+      localStorage.setItem('porra_2026_real_results', JSON.stringify(realResults));
+      calculateLivePoints();
+    }
+
+    // Alternar expansión de desglose detallado de standings
+    function toggleFriendStandingsDetails(friendName) {
+      playSfx('click');
+      if (expandedFriendLeaderboard === friendName) {
+        expandedFriendLeaderboard = null;
+      } else {
+        expandedFriendLeaderboard = friendName;
+      }
+      calculateLivePoints();
+    }
+
+    // CALCULAR MÁXIMOS PUNTOS Y REGENERAR STANDINGS INTERACTIVOS (CON PODIO GRÁFICO)
+    function calculateLivePoints() {
+      const scores = friends.map(friendName => {
+        const pred = allPredictions[friendName];
+        let pts = 0;
+        let perfectGroupsCount = 0;
+        let positionsAcertadasCount = 0;
+        const groupPointsBreakdown = {};
+
+        Object.keys(worldCupGroups).forEach(gl => {
+          const userOrder = pred.groups[gl];
+          const realOrder = realResults.groups[gl];
+          let groupPts = 0;
+          const isGroupCompleted = realResults.completed && realResults.completed[gl];
+
+          if (userOrder && realOrder && isGroupCompleted) {
+            let correctCount = 0;
+            // 1º = 2 pts
+            if (userOrder[0].code === realOrder[0].code) {
+              groupPts += 2;
+              correctCount++;
+              positionsAcertadasCount++;
+            }
+            // 2º = 1 pt
+            if (userOrder[1].code === realOrder[1].code) {
+              groupPts += 1;
+              correctCount++;
+              positionsAcertadasCount++;
+            }
+            // 3º = 1 pt
+            if (userOrder[2].code === realOrder[2].code) {
+              groupPts += 1;
+              correctCount++;
+              positionsAcertadasCount++;
+            }
+            // 4º = Aunque no da punto, comprobamos si acertó
+            if (userOrder[3].code === realOrder[3].code) {
+              correctCount++;
+              positionsAcertadasCount++;
+            }
+
+            // Grupo Perfecto (todas las 4 posiciones ordenadas de forma exacta)
+            const perfect = correctCount === 4;
+            if (perfect) {
+              groupPts += 2;
+              perfectGroupsCount++;
+            }
+
+            groupPointsBreakdown[gl] = {
+              points: groupPts,
+              perfect: perfect,
+              completed: true,
+              correctPositions: [
+                userOrder[0].code === realOrder[0].code,
+                userOrder[1].code === realOrder[1].code,
+                userOrder[2].code === realOrder[2].code,
+                userOrder[3].code === realOrder[3].code
+              ]
+            };
+          } else {
+            groupPointsBreakdown[gl] = {
+              points: 0,
+              perfect: false,
+              completed: false,
+              correctPositions: [false, false, false, false]
+            };
+          }
+          pts += groupPts;
+        });
+
+        // Campeón oficial = 5 pts
+        let champAcertado = false;
+        if (realResults.champion && pred.champion === realResults.champion) {
+          pts += 5;
+          champAcertado = true;
+        }
+
+        // Desviación absoluta de goles
+        const deviation = (realResults.goals > 0) ? Math.abs(pred.goals - realResults.goals) : null;
+
+        return {
+          name: friendName,
+          points: pts,
+          champAcertado: champAcertado,
+          deviation: deviation,
+          goalsPredicted: pred.goals,
+          perfectGroupsCount: perfectGroupsCount,
+          positionsAcertadasCount: positionsAcertadasCount,
+          groupPointsBreakdown: groupPointsBreakdown
+        };
+      });
+
+      // Ordenar según las reglas de desempate oficiales:
+      // 1. Puntos
+      // 2. Campeón acertado (true antes que false)
+      // 3. Menor desviación de goles
+      scores.sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        if (b.champAcertado !== a.champAcertado) return (b.champAcertado ? 1 : 0) - (a.champAcertado ? 1 : 0);
+        return a.deviation - b.deviation;
+      });
+
+      // 1. DIBUJAR EL PODIO DINÁMICO (Top 3)
+      const podiumContainer = document.getElementById('podium-container');
+      podiumContainer.innerHTML = "";
+
+      // Obtenemos los 3 mejores (con protección de desbordamientos)
+      const top3 = [null, null, null]; // [2º, 1º, 3º] para centrar el primer puesto en el medio visualmente
+      if (scores.length > 1) top3[0] = scores[1]; // 2º puesto (izquierda)
+      if (scores.length > 0) top3[1] = scores[0]; // 1º puesto (centro)
+      if (scores.length > 2) top3[2] = scores[2]; // 3º puesto (derecha)
+
+      const podiumLayout = [
+        { key: 0, height: 'h-24', label: '2º', bg: 'bg-slate-400/20', border: 'border-slate-400/40', text: 'text-slate-300', icon: 'medal', color: 'slate' },
+        { key: 1, height: 'h-32', label: '1º', bg: 'bg-amber-400/20', border: 'border-amber-400/40', text: 'text-amber-400', icon: 'crown', color: 'amber' },
+        { key: 2, height: 'h-20', label: '3º', bg: 'bg-amber-700/20', border: 'border-amber-700/40', text: 'text-amber-600', icon: 'award', color: 'orange' }
+      ];
+
+      podiumLayout.forEach(col => {
+        const item = top3[col.key];
+        if (!item) {
+          podiumContainer.innerHTML += `<div class="w-20"></div>`;
+          return;
+        }
+
+        const devText = item.deviation === 0 ? "🏆 Clavado" : `Desv: ${item.deviation}g`;
+        const avatarLetter = item.name[0];
+
+        podiumContainer.innerHTML += `
+          <div class="flex flex-col items-center flex-1 max-w-[100px] transition-all duration-500 transform hover:scale-105">
+            <!-- Corona o medalla superior -->
+            <div class="mb-1 text-${col.color}-400 animate-bounce">
+              <i data-lucide="${col.icon}" class="w-5 h-5"></i>
+            </div>
+            <!-- Avatar flotante -->
+            <div class="relative mb-2">
+              <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-${col.color}-500/60 flex items-center justify-center text-xs font-black text-indigo-200">
+                ${avatarLetter}
+              </div>
+              <span class="absolute -bottom-1 -right-1 w-5 h-5 bg-slate-950 text-[10px] text-${col.color}-300 font-extrabold flex items-center justify-center rounded-full border border-slate-800">
+                ${col.label}
+              </span>
+            </div>
+            <span class="text-xs font-bold text-slate-100 truncate w-full text-center">${item.name}</span>
+            <span class="text-[10px] text-slate-400 mb-2 font-semibold">${devText}</span>
+            <!-- Columna de podio -->
+            <div class="w-full ${col.height} ${col.bg} border-t-2 ${col.border} rounded-t-xl flex flex-col justify-center items-center">
+              <span class="text-xl font-black ${col.text}">${item.points}</span>
+              <span class="text-[8px] uppercase tracking-wider text-slate-400 font-bold">Puntos</span>
+            </div>
+          </div>
+        `;
+      });
+
+      // 2. DIBUJAR LA TABLA INTERACTIVA DE STANDINGS CON ACORDEÓN DE DETALLE
+      const leaderboardEl = document.getElementById('live-leaderboard-container');
+      leaderboardEl.innerHTML = "";
+
+      scores.forEach((s, idx) => {
+        const rank = idx + 1;
+        const isExpanded = expandedFriendLeaderboard === s.name;
+        
+        // Estilo según puesto
+        let medalBorder = "border-slate-800";
+        let rankBadgeClass = "bg-slate-900 text-slate-400";
+        if (rank === 1) {
+          medalBorder = "border-amber-500/30 bg-amber-500/5";
+          rankBadgeClass = "bg-amber-400 text-slate-950 font-black";
+        } else if (rank === 2) {
+          medalBorder = "border-slate-400/30 bg-slate-400/5";
+          rankBadgeClass = "bg-slate-300 text-slate-950 font-black";
+        } else if (rank === 3) {
+          medalBorder = "border-amber-700/30 bg-amber-700/5";
+          rankBadgeClass = "bg-amber-700 text-white font-bold";
+        }
+
+        // Generar el mapa detallado de aciertos para el acordeón expandido
+        let expandedHTML = "";
+        if (isExpanded) {
+          let groupsAnalysisHTML = "";
+          Object.keys(worldCupGroups).forEach(gl => {
+            const breakdown = s.groupPointsBreakdown[gl];
+            const predTeams = allPredictions[s.name].groups[gl];
+            const realTeams = realResults.groups[gl];
+
+            // Construir los circulitos de aciertos por posición del grupo
+            const posDots = breakdown.correctPositions.map((correct, posIdx) => {
+              const labelPos = posIdx + 1;
+              const flagImg = `<img src="https://flagcdn.com/w40/${predTeams[posIdx]?.iso}.png" class="w-4.5 h-3 object-cover rounded shadow-3xs" onerror="this.outerHTML='<span>${predTeams[posIdx]?.emoji}</span>';">`;
+              
+              if (!breakdown.completed) {
+                return `
+                  <div class="flex items-center gap-1 bg-slate-950/40 border border-slate-900/40 px-1.5 py-0.5 rounded text-[9px] text-slate-500 font-semibold">
+                    <span>${labelPos}º</span> ${flagImg}
+                  </div>
+                `;
+              } else if (correct) {
+                return `
+                  <div class="flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded text-[9px] text-emerald-400 font-semibold">
+                    <span>${labelPos}º</span> ${flagImg} <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                  </div>
+                `;
+              } else {
+                return `
+                  <div class="flex items-center gap-1 bg-red-500/5 border border-red-500/10 px-1.5 py-0.5 rounded text-[9px] text-red-400/60 font-semibold">
+                    <span>${labelPos}º</span> ${flagImg} <i data-lucide="x" class="w-2.5 h-2.5"></i>
+                  </div>
+                `;
+              }
+            }).join("");
+
+            let groupHighlightClass = "bg-slate-950/60 border-slate-800/60";
+            let perfectBadge = "";
+            let pointsText = `<span class="text-xs font-black text-slate-500 font-mono">0 pts</span>`;
+
+            if (!breakdown.completed) {
+              groupHighlightClass = "bg-slate-950/20 border-slate-900/40 opacity-55";
+              pointsText = `<span class="text-[9px] uppercase tracking-wider text-slate-500 font-bold flex items-center gap-0.5">⏳ Por jugar</span>`;
+            } else if (breakdown.perfect) {
+              groupHighlightClass = "bg-indigo-950/20 border-indigo-500/30 shadow-indigo-500/5";
+              perfectBadge = `<span class="bg-indigo-500 text-slate-950 text-[8px] font-black px-1.5 py-0.5 rounded-full uppercase animate-pulse">⭐ ¡Pleno! (+2)</span>`;
+              pointsText = `<span class="text-xs font-black text-indigo-400 font-mono">${breakdown.points} pts</span>`;
+            } else {
+              pointsText = `<span class="text-xs font-black text-indigo-400 font-mono">${breakdown.points} pts</span>`;
+            }
+
+            groupsAnalysisHTML += `
+              <div class="p-2.5 rounded-xl border ${groupHighlightClass} space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-extrabold text-slate-300">Grupo ${gl}</span>
+                  <div class="flex items-center gap-1.5">
+                    ${perfectBadge}
+                    ${pointsText}
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1">
+                  ${posDots}
+                </div>
+              </div>
+            `;
+          });
+
+            // Buscar el campeón predicho de este amigo
+          let fChampHTML = '<span class="text-red-400">Ninguno</span>';
+          if (allPredictions[s.name].champion) {
+            Object.values(worldCupGroups).forEach(g => {
+              const team = g.find(t => t.code === allPredictions[s.name].champion);
+              if (team) {
+                fChampHTML = `
+                  <div class="flex items-center gap-1">
+                    <img src="https://flagcdn.com/w40/${team.iso}.png" class="w-4.5 h-3 object-cover rounded shadow-3xs">
+                    <span class="font-bold text-slate-200 text-xs">${team.name}</span>
+                  </div>
+                `;
+              }
+            });
+          }
+
+          expandedHTML = `
+            <div class="mt-4 border-t border-slate-800/80 pt-4 space-y-4 expandable-content">
+              <!-- Grid de datos rápidos expandidos -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-slate-950/60 p-2 rounded-xl border border-slate-900">
+                  <span class="text-[8px] text-slate-500 uppercase font-black block">🏆 Campeón</span>
+                  <div class="flex justify-center mt-1">${fChampHTML}</div>
+                  <span class="text-[8px] text-slate-400 mt-0.5 block">${s.champAcertado ? '🟢 +5 pts sumados' : '❌ No acertado'}</span>
+                </div>
+                <div class="bg-slate-950/60 p-2 rounded-xl border border-slate-900">
+                  <span class="text-[8px] text-slate-500 uppercase font-black block">⚽ Goles Desv</span>
+                  <span class="text-xs font-black text-slate-200 block mt-1">${s.goalsPredicted > 0 ? `${s.goalsPredicted} goles` : 'Pendiente'}</span>
+                  <span class="text-[8px] text-indigo-400 block font-semibold">${(s.goalsPredicted > 0 && realResults.goals > 0) ? (s.deviation === 0 ? '¡Clavado!' : `Dif: ${s.deviation}`) : 'Sin dato oficial'}</span>
+                </div>
+                <div class="bg-slate-950/60 p-2 rounded-xl border border-slate-900">
+                  <span class="text-[8px] text-slate-500 uppercase font-black block">🎯 Precisión</span>
+                  <span class="text-xs font-black text-slate-200 block mt-1">${Math.round((s.positionsAcertadasCount/48)*100)}%</span>
+                  <span class="text-[8px] text-slate-400 block">${s.positionsAcertadasCount}/48 posiciones</span>
+                </div>
+              </div>
+
+              <!-- Listado de los 12 grupos detallado -->
+              <div class="space-y-2">
+                <span class="text-[9px] uppercase font-bold text-slate-500 block">Rendimiento por grupo</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[250px] overflow-y-auto custom-scrollbar pr-1">
+                  ${groupsAnalysisHTML}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const devText = (realResults.goals > 0) ? (s.deviation === 0 ? "¡Exacto!" : `Desv: ${s.deviation} goles`) : "Sin goles oficiales";
+
+        const row = document.createElement('div');
+        row.className = `p-3 rounded-2xl bg-slate-900/40 border transition-all duration-300 ${medalBorder} hover:border-slate-700`;
+        row.innerHTML = `
+          <!-- Fila principal -->
+          <div class="flex items-center justify-between cursor-pointer" onclick="toggleFriendStandingsDetails('${s.name}')">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs ${rankBadgeClass}">
+                ${rank}º
+              </span>
+              <div>
+                <span class="font-extrabold text-sm text-slate-100 flex items-center gap-1.5">
+                  ${s.name}
+                  ${s.perfectGroupsCount > 0 ? `<span class="bg-indigo-500/20 text-indigo-300 text-[8px] font-black px-1.5 py-0.5 rounded-full" title="Grupos perfectos acertados">⭐ ${s.perfectGroupsCount} Pleno${s.perfectGroupsCount > 1 ? 's' : ''}</span>` : ''}
+                </span>
+                <span class="block text-[9px] text-slate-500">${s.champAcertado ? '🏆 Acertó Campeón (+5)' : 'Pendiente de Campeón'} • Goles: ${s.goalsPredicted > 0 ? s.goalsPredicted : 'Pendiente'}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <span class="text-base font-black text-indigo-400 block">${s.points} <span class="text-xs font-bold">pts</span></span>
+                <span class="text-[8px] text-slate-500 block">${s.goalsPredicted > 0 ? devText : 'Apuesta goles pendiente'}</span>
+              </div>
+              <div class="text-slate-500">
+                <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque detallado interactivo del acordeón -->
+          ${expandedHTML}
+        `;
+        leaderboardEl.appendChild(row);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Navegación de pestañas principales
+    function switchTab(tabId) {
+      playSfx('click');
+      const tabs = ['prediction', 'comparative', 'calculator', 'admin', 'rules'];
+      tabs.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`btn-tab-${t}`);
+        btn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-900";
+      });
+
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`btn-tab-${tabId}`);
+      activeBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-lg";
+
+      if (tabId === 'comparative') {
+        renderComparative();
+      }
+      if (tabId === 'calculator') {
+        renderRealSelectorGroups();
+        document.getElementById('real-champion-select').value = realResults.champion || "";
+        document.getElementById('real-goals-input').value = realResults.goals;
+        calculateLivePoints();
+      }
+      if (tabId === 'admin') {
+        renderAdminPanel();
+      }
+    }
+
+    // Arranque inicial al cargar
+    window.onload = function() {
+      initApp();
+      setActiveParticipant("Yael");
+    };
+  </script>
+</body>
+</html>  
+ 
